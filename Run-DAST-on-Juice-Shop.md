@@ -117,7 +117,7 @@ docker run --rm \
   -t http://juice-shop:3000 \
   -r baseline-report.html
 ```
-#### Docker Parameters Explained:
+#### Parameters Explained:
 ```
 docker run                    # Create and run a new container
 
@@ -145,6 +145,25 @@ docker run                    # Create and run a new container
 
 zaproxy/zap-stable         # The Docker image to use
                           # Official ZAP stable release image
+
+zap-baseline.py            # THE SCRIPT being run inside the container
+                          # baseline.py = passive scanning only (safe, non-intrusive)
+                          # Alternatives:
+                          #   - zap-full-scan.py (active attacks - dangerous for production)
+                          #   - zap-api-scan.py (for API testing with OpenAPI/Swagger)
+                          # Baseline scan ONLY reports what it observes, doesn't attack
+
+-t http://juice-shop:3000  # TARGET URL to scan
+                          # -t = target flag
+                          # juice-shop = container name (resolved via Docker network)
+                          # :3000 = port where Juice Shop is running
+                          # Could also use: http://host.docker.internal:3000 without network
+
+-r baseline-report.html    # REPORT output file
+                          # -r = report flag
+                          # Creates an HTML report named 'baseline-report.html'
+                          # Saved in current directory (thanks to volume mount)
+                          # Other formats: -x report.xml, -J report.json, -w report.md
 ```
 
 ### Full Active Scan (Comprehensive)
