@@ -180,6 +180,9 @@ docker run --rm \
   -t http://juice-shop:3000 \
   -r full-scan-report.html \
   -l WARN
+
+# Windows command
+docker run --rm --network zap-network -v "%cd%:/zap/wrk:rw" -t zaproxy/zap-stable zap-full-scan.py -t http://juice-shop:3000 -r full-scan-report.html -l WARN
 ```
 
 ### Scan with More Control
@@ -196,6 +199,9 @@ docker run --rm \
   -J scan-report.json \
   -m 10 \
   -z "-config scanner.maxScanDurationInMins=30"
+
+# Windows command
+docker run --rm --network zap-network -v "%cd%:/zap/wrk:rw" -t zaproxy/zap-stable zap-full-scan.py -t http://juice-shop:3000 -r scan-report.html -w scan-report.md -J scan-report.json -m 10 -z "-config scanner.maxScanDurationInMins=30"
 ```
 
 Options explained:
@@ -259,52 +265,8 @@ chmod +x juice-shop-auth-scan.sh
 ./juice-shop-auth-scan.sh
 ```
 
-## Step 7: Using ZAP API for Programmatic Control
 
-```bash
-# Start ZAP in daemon mode (if not already running)
-docker run --name zap-daemon \
-  --network zap-network \
-  -u zap \
-  -p 8080:8080 \
-  -d \
-  zaproxy/zap-stable \
-  zap.sh -daemon -host 0.0.0.0 -port 8080 \
-  -config api.disablekey=true
-
-# Use ZAP API with curl
-# Spider the target
-curl "http://localhost:8080/JSON/spider/action/scan/?url=http://juice-shop:3000"
-
-# Check spider status
-curl "http://localhost:8080/JSON/spider/view/status/"
-
-# Start active scan
-curl "http://localhost:8080/JSON/ascan/action/scan/?url=http://juice-shop:3000"
-
-# Get scan progress
-curl "http://localhost:8080/JSON/ascan/view/status/"
-
-# Get alerts
-curl "http://localhost:8080/JSON/core/view/alerts/?baseurl=http://juice-shop:3000"
-```
-
-## Step 8: Analyze Results
-
-```bash
-# View HTML report
-open baseline-report.html  # macOS
-xdg-open baseline-report.html  # Linux
-start baseline-report.html  # Windows
-
-# Parse JSON report with jq
-cat scan-report.json | jq '.site[].alerts[] | {alert: .alert, risk: .risk, url: .instances[0].uri}'
-
-# Count vulnerabilities by risk level
-cat scan-report.json | jq '.site[].alerts[].risk' | sort | uniq -c
-```
-
-## Step 9: Useful Docker Commands for Testing
+## Useful Docker Commands for Testing
 
 ```bash
 # Quick scan variations
@@ -341,7 +303,7 @@ docker run --rm \
   -J report.json
 ```
 
-## Step 10: Clean Up
+## Clean Up
 
 ```bash
 # Stop and remove containers
