@@ -1,4 +1,4 @@
-Check https://github.com/juice-shop/juice-shop
+OWASP Juice shop: https://github.com/juice-shop/juice-shop
 
 ## Step 1: Set Up Juice Shop with Docker
 
@@ -15,6 +15,7 @@ curl http://localhost:3000
 ## Step 2: Run OWASP ZAP with Docker
 
 ### Option A: ZAP with Web UI (Webswing)
+`Choose option A for the first phase of the project, it is easier to understand what is happening using the Web UI`
 ```bash
 # Pull ZAP Docker image
 docker pull zaproxy/zap-stable
@@ -30,6 +31,44 @@ docker run --name zap \
 
 # Access ZAP UI at: http://localhost:8080/zap/
 # Default: No authentication required for local access
+```
+#### Explanation
+```
+docker run                    # Main Docker command to create and run a new container
+
+--name zap                    # Names the container "zap" so you can easily reference it later
+                             # Without this, Docker generates a random name like "amazing_einstein"
+                             # Allows you to use: docker stop zap, docker start zap, etc.
+
+-u zap                       # Run the container as the 'zap' user (not root)
+                            # This is a security best practice - ZAP image has a built-in 'zap' user
+                            # Prevents potential security issues from running as root
+
+-p 8080:8080                # Port mapping: [host-port]:[container-port]
+                           # Maps port 8080 on your computer to port 8080 inside the container
+                           # This is where the ZAP Web UI (Webswing) will be accessible
+                           # You'll access ZAP at: http://localhost:8080/zap/
+
+-p 8090:8090               # Second port mapping
+                          # Maps port 8090 for ZAP's API and proxy functionality
+                          # Used for API calls and when using ZAP as a proxy for your browser
+
+-d                         # Run in "detached" mode (in the background)
+                          # Container runs in background, freeing up your terminal
+                          # Without -d, the terminal would be blocked showing ZAP logs
+
+zaproxy/zap-stable        # The Docker image to use
+                         # zaproxy = Docker Hub organization
+                         # zap-stable = image name and tag (stable version)
+                         # Could also use zap-weekly for latest features or zap-bare for minimal
+
+zap-webswing.sh          # The command to run inside the container
+                        # This script starts ZAP with Webswing (web-based UI)
+                        # Alternative commands:
+                        #   - zap.sh: starts regular ZAP
+                        #   - zap.sh -daemon: starts in headless mode
+                        #   - zap-baseline.py: runs baseline scan
+                        #   - zap-full-scan.py: runs full scan
 ```
 
 ### Option B: Headless ZAP with API (for automation)
@@ -58,6 +97,12 @@ docker network connect zap-network zap
 
 # Now ZAP can reach Juice Shop via: http://juice-shop:3000
 ```
+### Info
+A Docker network creates a **virtual network bridge** that allows containers to communicate
+Once both containers are on the same network:
+1. **Containers can find each other by name** (Docker provides automatic DNS)
+2. **Direct container-to-container communication** (no need to go through host)
+3. **Use container names as hostnames**
 
 ## Step 4: Run Your First Scans
 
@@ -71,6 +116,35 @@ docker run --rm \
   zap-baseline.py \
   -t http://juice-shop:3000 \
   -r baseline-report.html
+```
+#### Docker Parameters Explained:
+```
+docker run                    # Create and run a new container
+
+--rm                         # AUTOMATICALLY REMOVE container after it exits
+                            # Without this, stopped containers accumulate and take up space
+                            # Good for one-time scan jobs - clean up after yourself
+                            # Compare: without --rm, you'd need to manually docker rm [container]
+
+--network zap-network       # ATTACH container to the 'zap-network' we created earlier
+                           # This allows the container to reach juice-shop by name
+                           # Without this, container can't resolve http://juice-shop:3000
+
+-v $(pwd):/zap/wrk:rw      # VOLUME MOUNT - Critical for getting reports out!
+                           # $(pwd) = your current directory on host machine
+                           # :/zap/wrk = maps to /zap/wrk directory inside container
+                           # :rw = read/write permissions
+                           # This is WHERE YOUR REPORT WILL BE SAVED
+                           # Windows PowerShell: use ${PWD} instead of $(pwd)
+                           # Windows CMD: use %cd% instead of $(pwd)
+
+-t                          # ALLOCATE A PSEUDO-TTY (terminal)
+                           # Shows colored output and progress indicators
+                           # Makes the output more readable in your terminal
+                           # Without -t: plain text output, no colors
+
+zaproxy/zap-stable         # The Docker image to use
+                          # Official ZAP stable release image
 ```
 
 ### Full Active Scan (Comprehensive)
