@@ -184,6 +184,38 @@ docker run --rm \
 # Windows command
 docker run --rm --network zap-network -v "%cd%:/zap/wrk:rw" -t zaproxy/zap-stable zap-full-scan.py -t http://juice-shop:3000 -r full-scan-report.html -l WARN
 ```
+Params explained:
+```
+zap-full-scan.py           # The ZAP script being executed
+                          # full-scan = Active scanning (attacks the target)
+                          # Alternatives: zap-baseline.py (passive only)
+                          #              zap-api-scan.py (for API testing)
+
+-t http://juice-shop:3000  # TARGET to scan
+                          # -t = target flag
+                          # The URL that ZAP will scan
+
+-r full-scan-report.html   # REPORT output
+                          # -r = report flag (HTML format)
+                          # Creates an HTML file with scan results
+
+-l WARN                    # LOG LEVEL
+                          # -l = log level flag
+                          # WARN = only show warnings and errors
+                          # Options: DEBUG, INFO, WARN, ERROR
+
+# Additional Common Parameters:
+-w report.md              # Markdown report output
+-J report.json            # JSON report output  
+-x report.xml             # XML report output
+-m 10                     # Max scan time in minutes
+-d                        # Show debug messages
+-j                        # Use AJAX spider (for JavaScript apps)
+-c config.conf            # Use custom config file
+-I "regex"                # Include URLs matching regex
+-X "regex"                # Exclude URLs matching regex
+-z "ZAP options"          # Pass additional ZAP configurations
+```
 
 ### Scan with More Control
 ```bash
