@@ -1,4 +1,4 @@
-I'll provide you with a complete Docker-based setup for running OWASP ZAP and testing it against Juice Shop.
+Check https://github.com/juice-shop/juice-shop
 
 ## Step 1: Set Up Juice Shop with Docker
 
