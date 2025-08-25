@@ -116,6 +116,9 @@ docker run --rm \
   zap-baseline.py \
   -t http://juice-shop:3000 \
   -r baseline-report.html
+
+# COMMAND I USED IN WINDOWS TERMINAL
+docker run --rm --network zap-network -v "%cd%:/zap/wrk:rw" -t zaproxy/zap-stable zap-baseline.py -t http://juice-shop:3000 -r baseline-report.html
 ```
 #### Parameters Explained:
 ```
