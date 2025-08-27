@@ -390,7 +390,7 @@ services:
       DIR=report-$$DATE-$$NUM;
       mkdir -p /zap/wrk/$$DIR;
       echo 'Creating report in: /zap/wrk/'$$DIR;
-      zap-baseline.py -t http://juice-shop:3000 -r $$DIR/baseline-report.html -w $$DIR/baseline-report.md -J $$DIR/baseline-report.json
+      zap-baseline.py -t http://juice-shop:3000 -r $$DIR/baseline-report.html -w $$DIR/baseline-report.md -J $$DIR/baseline-report.json -j
       "
     profiles:
       - scan
@@ -413,7 +413,7 @@ services:
       DIR=report-$$DATE-$$NUM;
       mkdir -p /zap/wrk/$$DIR;
       echo 'Creating report in: /zap/wrk/'$$DIR;
-      zap-full-scan.py -t http://juice-shop:3000 -r $$DIR/full-scan-report.html -w $$DIR/full-scan-report.md -J $$DIR/full-scan-report.json -m 10
+      zap-full-scan.py -t http://juice-shop:3000 -r $$DIR/full-scan-report.html -w $$DIR/full-scan-report.md -J $$DIR/full-scan-report.json -m 10 -j
       "
     profiles:
       - scan
