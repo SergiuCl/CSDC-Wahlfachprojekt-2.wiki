@@ -118,6 +118,7 @@ docker-compose -f docker-compose-mars-scan.yml --profile test run --rm connectiv
 ### Run a container with extra_hosts - you can then type in the terminal e.g. `cat /etc/hosts` for checking the DNS mapping or `ping host.docker.internal`
 ```yaml
 docker run --rm -it --add-host host.docker.internal:host-gateway alpine sh
+
 docker run - Creates and starts a new container
 --rm - Remove - Automatically delete the container when it stops
 -i - Interactive - Keep STDIN open (allows you to type)
