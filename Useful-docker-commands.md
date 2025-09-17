@@ -115,21 +115,16 @@ docker-compose -f docker-compose-mars-scan.yml --profile test run --rm connectiv
 ```
 
 # Other commands
+### Run a container with extra_hosts - you can then type in the terminal e.g. `cat /etc/hosts` for checking the DNS mapping or `ping host.docker.internal`
+```yaml
+docker run --rm -it --add-host host.docker.internal:host-gateway alpine sh
+docker run - Creates and starts a new container
+--rm - Remove - Automatically delete the container when it stops
+-i - Interactive - Keep STDIN open (allows you to type)
+-t - TTY - Allocate a pseudo-terminal (gives you a proper shell)
+--add-host - Add custom hostname mapping to /etc/hosts inside container
+host.docker.internal:host- Map hostname host.docker.internal to your host machine's IP
+alpine - The Docker image to use (lightweight Linux distribution)
+sh - The command to run inside the container (starts a shell)
+```
 
-<html>
-<body>
-<!--StartFragment-->
-Parameter | What it does
--- | --
-docker run | Creates and starts a new container
---rm | Remove - Automatically delete the container when it stops
--i | Interactive - Keep STDIN open (allows you to type)
--t | TTY - Allocate a pseudo-terminal (gives you a proper shell)
---add-host | Add custom hostname mapping to /etc/hosts inside container
-host.docker.internal:host-gateway | Map hostname host.docker.internal to your host machine's IP
-alpine | The Docker image to use (lightweight Linux distribution)
-sh | The command to run inside the container (starts a shell)
-
-<!--EndFragment-->
-</body>
-</html>
