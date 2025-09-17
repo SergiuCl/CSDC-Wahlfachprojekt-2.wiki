@@ -123,6 +123,11 @@ docker run --rm -it --add-host host.docker.internal:host-gateway alpine sh
 docker-compose -f docker-compose-mars-scan.yml --profile test run --rm connectivity-test
 ```
 
+## Run scan with connectivity test (Test first, then scan only if test passes)
+```yaml
+docker-compose -f docker-compose-mars-scan.yml --profile test run --rm connectivity-test && docker-compose -f docker-compose-mars-scan.yml --profile scan run --rm baseline-scan
+```
+
 # Other commands
 ### Run a container with extra_hosts - you can then type in the terminal e.g. `cat /etc/hosts` for checking the DNS mapping or `ping host.docker.internal`
 ```yaml
