@@ -1,0 +1,122 @@
+# ========================================
+# CHECK CURRENT DOCKER STATUS
+# ========================================
+
+# Check running containers
+```yaml
+docker ps
+```
+
+# Check all containers (running + stopped)
+```yaml
+docker ps -a
+```
+
+# Check Docker networks
+```yaml
+docker network ls
+```
+
+# Check Docker volumes
+```yaml
+docker volume ls
+```
+
+# Check Docker images
+```yaml
+docker images
+```
+
+# ========================================
+# INSPECT YOUR ZAP PROJECT SPECIFICALLY
+# ========================================
+
+
+# Check containers related to your project
+```yaml
+docker ps -a --filter "name=owaspzap-docker"
+```
+
+# Check the specific network created by your compose file
+```yaml
+docker network inspect owaspzap-docker_zap-network
+```
+
+# Check what's using your network
+```yaml
+docker network inspect owaspzap-docker_zap-network --format='{{range .Containers}}{{.Name}} {{end}}'
+```
+
+# ========================================
+# CLEANUP COMMANDS
+# ========================================
+
+# Stop and remove everything from your compose project
+```yaml
+docker-compose -f docker-compose-mars-scan.yml down
+```
+
+# More aggressive cleanup - removes volumes too
+```yaml
+docker-compose -f docker-compose-mars-scan.yml down -v
+```
+
+# Remove the network specifically (if it still exists)
+```yaml
+docker network rm owaspzap-docker_zap-network
+```
+
+# ========================================
+# COMPREHENSIVE CLEANUP (USE CAREFULLY!)
+# ========================================
+
+# Remove all stopped containers
+```yaml
+docker container prune
+```
+
+# Remove all unused networks
+```yaml
+docker network prune
+```
+
+# Remove all unused volumes
+```yaml
+docker volume prune
+```
+
+# Remove all unused images
+```yaml
+docker image prune
+```
+
+# Nuclear option - remove ALL unused resources
+```yaml
+docker system prune -a
+```
+
+# ========================================
+# COMPREHENSIVE CLEANUP (USE CAREFULLY!)
+# ========================================
+# Run different types of scans: Baseline scan (passive, safe, fast):
+```yaml
+docker-compose -f docker-compose-mars-scan.yml --profile scan run --rm baseline-scan
+```
+
+# ZAP UI for manual exploration
+```yaml
+docker-compose -f docker-compose-mars-scan.yml up zap-ui
+```
+
+# Test connectivity to m@rs app
+## Start an interactive container to manually test
+```yaml
+docker run --rm -it --add-host host.docker.internal:host-gateway alpine sh
+```
+**OR**
+## Use the connectivity test from docker compose
+```yaml
+docker-compose -f docker-compose-mars-scan.yml --profile test run --rm connectivity-test
+```
+
+
