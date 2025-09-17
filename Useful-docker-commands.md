@@ -91,7 +91,7 @@ docker system prune -a
 ```
 
 
-# COMPREHENSIVE CLEANUP (USE CAREFULLY!)
+# Run scans
 
 ## Run different types of scans: Baseline scan (passive, safe, fast):
 ```yaml
