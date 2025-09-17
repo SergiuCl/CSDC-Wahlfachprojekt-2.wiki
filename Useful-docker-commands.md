@@ -97,10 +97,6 @@ docker system prune -a
 ```yaml
 docker-compose -f docker-compose-mars-scan.yml --profile scan run --rm baseline-scan
 ```
-## Run the scan with connectivity test
-```yaml
-docker-compose -f docker-compose-mars-scan.yml --profile test-and-scan run --rm test-connectivity-and-baseline-scan
-```
 
 ### Params explained:
 **docker-compose** - Docker Compose command-line tool <br>
