@@ -97,7 +97,7 @@ docker system prune -a
 ```yaml
 docker-compose -f docker-compose-mars-scan.yml --profile scan run --rm baseline-scan
 ```
-```yaml
+
 ### Params explained:
 **docker-compose** - Docker Compose command-line tool
 **-f docker-compose-mars-scan.yml** - File - Specify which compose file to use
