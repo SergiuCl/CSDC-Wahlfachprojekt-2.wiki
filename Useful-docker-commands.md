@@ -98,14 +98,14 @@ docker system prune -a
 docker-compose -f docker-compose-mars-scan.yml --profile scan run --rm baseline-scan
 ```
 ```yaml
-Params explained:
+### Params explained:
 **docker-compose** - Docker Compose command-line tool
 **-f docker-compose-mars-scan.yml** - File - Specify which compose file to use
 **--profile scan** - Profile - Only start services tagged with "scan" profile
 **run**- Run a one-time command in a service (vs up for persistent services)
 **--rm** - Remove - Delete the container when it finishes
 **baseline-scan** - The name of the service to run (from your YAML file)
-```
+
 
 ## ZAP UI for manual exploration
 ```yaml
