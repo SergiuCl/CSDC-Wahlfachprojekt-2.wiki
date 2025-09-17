@@ -99,12 +99,12 @@ docker-compose -f docker-compose-mars-scan.yml --profile scan run --rm baseline-
 ```
 
 ### Params explained:
-**docker-compose** - Docker Compose command-line tool
-**-f docker-compose-mars-scan.yml** - File - Specify which compose file to use
-**--profile scan** - Profile - Only start services tagged with "scan" profile
-**run**- Run a one-time command in a service (vs up for persistent services)
-**--rm** - Remove - Delete the container when it finishes
-**baseline-scan** - The name of the service to run (from your YAML file)
+**docker-compose** - Docker Compose command-line tool <br>
+**-f docker-compose-mars-scan.yml** - File - Specify which compose file to use <br>
+**--profile scan** - Profile - Only start services tagged with "scan" profile <br>
+**run**- Run a one-time command in a service (vs up for persistent services) <br>
+**--rm** - Remove - Delete the container when it finishes <br>
+**baseline-scan** - The name of the service to run (from your YAML file) <br>
 
 
 ## ZAP UI for manual exploration
