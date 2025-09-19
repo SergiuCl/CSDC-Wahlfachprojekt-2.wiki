@@ -143,3 +143,12 @@ alpine - The Docker image to use (lightweight Linux distribution)
 sh - The command to run inside the container (starts a shell)
 ```
 
+## Run owasp zap with automation framework
+```yaml
+docker compose -f docker-compose-mars-scan.yml --profile af run --rm zap-af
+```
+## Run owasp zap with automation framework using the groovy script
+```yaml
+# mode can be e.g. baseline, full or api
+groovy runZapAF.groovy <MODE> 
+```
