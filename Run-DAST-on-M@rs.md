@@ -19,6 +19,12 @@ docker-compose -f docker-compose-mars-scan.yml --profile scan run --rm baseline-
 docker-compose -f docker-compose-mars-scan.yml up zap-ui
 ```
 
+### If you want to test the application using ZAP UI use the following URL
+```yaml
+http://host.docker.internal:8082/marsDemo
+```
+
+
 ## Test connectivity to m@rs app
 ### Start an interactive container to manually test
 ```yaml
