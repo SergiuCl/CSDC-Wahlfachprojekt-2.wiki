@@ -1,7 +1,7 @@
 # Prerequisites
 - Groovy installed
 - Maven installed and environment variables set for windows
-- Groovy, docker compose and automation plans available in the branch `run-owasp-on-benchmark`
+- Groovy, docker compose and automation plans available in the branch `run-dast-on-benchmark-app`
 
 # Build the benchmark
 - Go to `https://owasp.org/www-project-benchmark/` and follow the instructions on how to build the app. In this project it is done using Java and Maven. Check `Java Quick Start` tab
